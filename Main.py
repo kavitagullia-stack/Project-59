@@ -1,0 +1,28 @@
+import seaborn as sb
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+result=pd.read_csv("Weather1.csv")
+print(result.columns)
+print(result.info())
+print(result.describe())
+print(result.head())
+sb.set(style="ticks")
+sb.barplot(x=result["humidity"],y=result["temperature"])
+plt.show()
+sb.distplot(result["humidity"],kde=True,rug=False)
+plt.show()
+sb.jointplot(x=result["humidity"],y=result["temperature"],kind="reg")
+plt.show()
+sb.pairplot(result[["humidity","temperature","air_pollution_index"]])
+plt.show()
+sb.stripplot(x=result["weather_type"],y=result["temperature"],jitter=True)
+plt.show()
+sb.swarmplot(x=result["weather_type"],y=result["temperature"])
+plt.show()
+sb.barplot(x=result["humidity"],y=result["temperature"],hue=result["weather_type"])
+plt.show()
+sb.countplot(result["weather_type"])
+plt.show()
+sb.pointplot(x=result["humidity"],y=result["temperature"],hue=result["weather_type"])
+plt.show()
